@@ -1443,16 +1443,16 @@ The `elixir` module shows the currently installed version of [Elixir](https://el
 
 ### オプション
 
-| オプション               | デフォルト                                                       | 説明                                                                                      |
-| ------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | module elixirのフォーマットです。                                                                 |
-| `version_format`    | `'v${raw}'`                                                 | バージョンのフォーマット。 Available vars are `raw`, `major`, `minor`, & `patch` |
-| `記号`                | `'💧 '`                                                     | Elixir/Erlangのバージョンを表示する前に使用される記号です。                                                    |
-| `detect_extensions` | `[]`                                                        | どの拡張子がこのモジュールをアクティブにするか                                                                 |
-| `detect_files`      | `['mix.exs']`                                               | どのファイル名がこのモジュールをアクティブにするか                                                               |
-| `detect_folders`    | `[]`                                                        | どのフォルダーがこのモジュールをアクティブにするか                                                               |
-| `style`             | `'bold purple'`                                             | モジュールのスタイルです。                                                                           |
-| `disabled`          | `false`                                                     | Disables the `elixir` module.                                           |
+| オプション               | デフォルト                                | 説明                                                                                      |
+| ------------------- | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `format`            | `'via [$symbol($version )]($style)'` | module elixirのフォーマットです。                                                                 |
+| `version_format`    | `'v${raw}'`                          | バージョンのフォーマット。 Available vars are `raw`, `major`, `minor`, & `patch` |
+| `記号`                | `'💧 '`                              | Elixir/Erlangのバージョンを表示する前に使用される記号です。                                                    |
+| `detect_extensions` | `[]`                                 | どの拡張子がこのモジュールをアクティブにするか                                                                 |
+| `detect_files`      | `['mix.exs']`                        | どのファイル名がこのモジュールをアクティブにするか                                                               |
+| `detect_folders`    | `[]`                                 | どのフォルダーがこのモジュールをアクティブにするか                                                               |
+| `style`             | `'bold purple'`                      | モジュールのスタイルです。                                                                           |
+| `disabled`          | `false`                              | Disables the `elixir` module.                                           |
 
 ### 変数
 
@@ -1545,15 +1545,16 @@ The `env_var` module displays the current value of a selected environment variab
 
 ### オプション
 
-| オプション      | デフォルト                                 | 説明                                                                                           |
-| ---------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `記号`       | `""`                                  | 環境変数を表示する前に使用される記号です。                                                                        |
-| `変数`       |                                       | 表示される環境変数です。                                                                                 |
-| `デフォルト`    |                                       | 上のvariableが定義されていない場合に表示されるデフォルトの値です。                                                        |
-| `format`   | `"with [$symbol$env_value]($style) "` | module のフォーマットです。                                                                            |
-| `説明`       | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`. |
-| `disabled` | `false`                               | Disables the `env_var` module.                                               |
-| `style`    | `"black bold dimmed"`                 | モジュールのスタイルです。                                                                                |
+| オプション              | デフォルト                                 | 説明                                                                                                          |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `記号`               | `""`                                  | 環境変数を表示する前に使用される記号です。                                                                                       |
+| `変数`               |                                       | 表示される環境変数です。                                                                                                |
+| `デフォルト`            |                                       | 上のvariableが定義されていない場合に表示されるデフォルトの値です。                                                                       |
+| `format`           | `"with [$symbol$env_value]($style) "` | module のフォーマットです。                                                                                           |
+| `説明`               | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`         | `false`                               | Disables the `env_var` module.                                                              |
+| `style`            | `"black bold dimmed"`                 | モジュールのスタイルです。                                                                                               |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### 変数
 
@@ -2027,14 +2028,15 @@ the current git repository.
 
 ### オプション
 
-| オプション                | デフォルト                                                        | 説明                                                 |
-| -------------------- | ------------------------------------------------------------ | -------------------------------------------------- |
-| `added_style`        | `'bold green'`                                               | 追加行数のスタイルです。                                       |
-| `deleted_style`      | `'bold red'`                                                 | 削除行数のスタイルです。                                       |
-| `only_nonzero_diffs` | `true`                                                       | 変更された項目についてのみステータスを表示します。                          |
-| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | module のフォーマットです。                                  |
-| `disabled`           | `true`                                                       | Disables the `git_metrics` module. |
-| `ignore_submodules`  | `false`                                                      | Git サブモジュールの変更を無視します。                              |
+| オプション                | デフォルト                                                        | 説明                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `added_style`        | `'bold green'`                                               | 追加行数のスタイルです。                                                                                                                                                  |
+| `deleted_style`      | `'bold red'`                                                 | 削除行数のスタイルです。                                                                                                                                                  |
+| `only_nonzero_diffs` | `true`                                                       | 変更された項目についてのみステータスを表示します。                                                                                                                                     |
+| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | module のフォーマットです。                                                                                                                                             |
+| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                                                                                                            |
+| `ignore_submodules`  | `false`                                                      | Git サブモジュールの変更を無視します。                                                                                                                                         |
+| `mode`               | `"all"`                                                      | Controls how changes are counted: `"unstaged"` counts only unstaged changes; `"all"` counts both staged and unstaged changes. |
 
 ### 変数
 
@@ -2055,6 +2057,7 @@ the current git repository.
 [git_metrics]
 added_style = 'bold blue'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
+mode = "all"
 ```
 
 ## Git Status
@@ -3928,7 +3931,7 @@ package, and shows its current version. The module currently supports `npm`, `ni
   in the current directory
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present
   in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory

@@ -1428,16 +1428,16 @@ Secara bawaan, modul akan aktif jika beberapa syarat berikut telah terpenuhi:
 
 ### Opsi
 
-| Opsi                | Bawaan                                                      | Deskripsi                                                                                                    |
-| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | Format dari modul elixir.                                                                    |
-| `version_format`    | `'v${raw}'`                                                 | Format dari versi. Available vars are `raw`, `major`, `minor`, & `patch` |
-| `symbol`            | `'💧 '`                                                     | Simbol yang digunakan sebelum menampilkan versi Elixir/Erlang terkini.                       |
-| `detect_extensions` | `[]`                                                        | Ekstensi mana yang sebaiknya memicu modul ini.                                               |
-| `detect_files`      | `['mix.exs']`                                               | filenames mana yang sebaiknya memicu modul ini.                                              |
-| `detect_folders`    | `[]`                                                        | Folder mana yang sebaiknya memicul modul ini.                                                |
-| `style`             | `'bold purple'`                                             | Gaya penataan untuk modul.                                                                   |
-| `disabled`          | `false`                                                     | Menonaktifkan modul `elixir`.                                                                |
+| Opsi                | Bawaan                               | Deskripsi                                                                                                    |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `format`            | `'via [$symbol($version )]($style)'` | Format dari modul elixir.                                                                    |
+| `version_format`    | `'v${raw}'`                          | Format dari versi. Available vars are `raw`, `major`, `minor`, & `patch` |
+| `symbol`            | `'💧 '`                              | Simbol yang digunakan sebelum menampilkan versi Elixir/Erlang terkini.                       |
+| `detect_extensions` | `[]`                                 | Ekstensi mana yang sebaiknya memicu modul ini.                                               |
+| `detect_files`      | `['mix.exs']`                        | filenames mana yang sebaiknya memicu modul ini.                                              |
+| `detect_folders`    | `[]`                                 | Folder mana yang sebaiknya memicul modul ini.                                                |
+| `style`             | `'bold purple'`                      | Gaya penataan untuk modul.                                                                   |
+| `disabled`          | `false`                              | Menonaktifkan modul `elixir`.                                                                |
 
 ### Variabel
 
@@ -1530,15 +1530,16 @@ Modul hanya akan aktif jika beberapa syarat berikut telah terpenuhi:
 
 ### Opsi
 
-| Opsi        | Bawaan                                | Deskripsi                                                                                             |
-| ----------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `symbol`    | `""`                                  | Simbol yang digunakan sebelum menampilkan nilai dari variabel.                        |
-| `variabel`  |                                       | Variabel environment yang akan ditampilkan.                                           |
-| `bawaan`    |                                       | Nilai bawaan yang akan ditampilkan ketika variabel yang terpilih tidak didefinisikan. |
-| `format`    | `"with [$symbol$env_value]($style) "` | Format dari modul.                                                                    |
-| `deskripsi` | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.          |
-| `disabled`  | `false`                               | Menonaktifkan modul `env_var`.                                                        |
-| `style`     | `"black bold dimmed"`                 | Gaya penataan untuk modul.                                                            |
+| Opsi               | Bawaan                                | Deskripsi                                                                                                   |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `symbol`           | `""`                                  | Simbol yang digunakan sebelum menampilkan nilai dari variabel.                              |
+| `variabel`         |                                       | Variabel environment yang akan ditampilkan.                                                 |
+| `bawaan`           |                                       | Nilai bawaan yang akan ditampilkan ketika variabel yang terpilih tidak didefinisikan.       |
+| `format`           | `"with [$symbol$env_value]($style) "` | Format dari modul.                                                                          |
+| `deskripsi`        | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`         | `false`                               | Menonaktifkan modul `env_var`.                                                              |
+| `style`            | `"black bold dimmed"`                 | Gaya penataan untuk modul.                                                                  |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### Variabel
 
@@ -2011,14 +2012,15 @@ The `git_metrics` module will show the number of added and deleted lines in the 
 
 ### Opsi
 
-| Opsi                 | Bawaan                                                       | Deskripsi                                             |
-| -------------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| `added_style`        | `'bold green'`                                               | The style for the added count.        |
-| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.      |
-| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items. |
-| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | Format dari modul.                    |
-| `disabled`           | `true`                                                       | Disables the `git_metrics` module.    |
-| `ignore_submodules`  | `false`                                                      | Ignore changes to submodules                          |
+| Opsi                 | Bawaan                                                       | Deskripsi                                                                                                                                                     |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `added_style`        | `'bold green'`                                               | The style for the added count.                                                                                                                |
+| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.                                                                                                              |
+| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items.                                                                                                         |
+| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | Format dari modul.                                                                                                                            |
+| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                                                                                                            |
+| `ignore_submodules`  | `false`                                                      | Ignore changes to submodules                                                                                                                                  |
+| `mode`               | `"all"`                                                      | Controls how changes are counted: `"unstaged"` counts only unstaged changes; `"all"` counts both staged and unstaged changes. |
 
 ### Variabel
 
@@ -2039,6 +2041,7 @@ The `git_metrics` module will show the number of added and deleted lines in the 
 [git_metrics]
 added_style = 'bold blue'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
+mode = "all"
 ```
 
 ## Git Status
@@ -3899,7 +3902,7 @@ package, and shows its current version. The module currently supports `npm`, `ni
 - [**npm**](https://docs.npmjs.com/cli/commands/npm) – The `npm` package version is extracted from the `package.json` present in the current directory
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory
 - [**Composer**](https://getcomposer.org/) – The `composer` package version is extracted from the `composer.json` present in the current directory

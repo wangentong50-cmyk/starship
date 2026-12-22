@@ -1402,16 +1402,16 @@ The `elixir` module shows the currently installed version of [Elixir](https://el
 
 ### \*: 此变量只能作为样式字符串的一部分使用
 
-| 选项                  | 默认值                                                         | 描述                                                                              |
-| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | The format for the module elixir.                               |
-| `version_format`    | `'v${raw}'`                                                 | 版本格式 Available vars are `raw`, `major`, `minor`, & `patch`  |
-| `符号`                | `'💧 '`                                                     | The symbol used before displaying the version of Elixir/Erlang. |
-| `detect_extensions` | `[]`                                                        | 触发此组件的扩展名                                                                       |
-| `detect_files`      | `['mix.exs']`                                               | 触发此组件的文件名                                                                       |
-| `detect_folders`    | `[]`                                                        | 触发此组件的文件夹                                                                       |
-| `style`             | `'bold purple'`                                             | 此组件的样式。                                                                         |
-| `disabled`          | `false`                                                     | Disables the `elixir` module.                                   |
+| 选项                  | 默认值                                  | 描述                                                                              |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
+| `format`            | `'via [$symbol($version )]($style)'` | The format for the module elixir.                               |
+| `version_format`    | `'v${raw}'`                          | 版本格式 Available vars are `raw`, `major`, `minor`, & `patch`  |
+| `符号`                | `'💧 '`                              | The symbol used before displaying the version of Elixir/Erlang. |
+| `detect_extensions` | `[]`                                 | 触发此组件的扩展名                                                                       |
+| `detect_files`      | `['mix.exs']`                        | 触发此组件的文件名                                                                       |
+| `detect_folders`    | `[]`                                 | 触发此组件的文件夹                                                                       |
+| `style`             | `'bold purple'`                      | 此组件的样式。                                                                         |
+| `disabled`          | `false`                              | Disables the `elixir` module.                                   |
 
 ### 变量
 
@@ -1500,15 +1500,16 @@ The `env_var` module displays the current value of a selected environment variab
 
 ### \*: 此变量只能作为样式字符串的一部分使用
 
-| 选项                                       | 默认值                                   | 描述                                                                                           |
-| ---------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `符号`                                     | `""`                                  | 这个字段的内容会显示在环境变量值之前。                                                                          |
-| `当前目录包含 `Cargo.toml` 文件` |                                       | 要显示的环境变量。                                                                                    |
-| `示例`                                     |                                       | 所选变量未定义时显示的默认值。                                                                              |
-| `format`                                 | `"with [$symbol$env_value]($style) "` | 组件格式化模板。                                                                                     |
-| `描述`                                     | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`. |
-| `disabled`                               | `false`                               | 禁用 `env_var` 组件。                                                                             |
-| `style`                                  | `"black bold dimmed"`                 | 此组件的样式。                                                                                      |
+| 选项                                       | 默认值                                   | 描述                                                                                                          |
+| ---------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `符号`                                     | `""`                                  | 这个字段的内容会显示在环境变量值之前。                                                                                         |
+| `当前目录包含 `Cargo.toml` 文件` |                                       | 要显示的环境变量。                                                                                                   |
+| `示例`                                     |                                       | 所选变量未定义时显示的默认值。                                                                                             |
+| `format`                                 | `"with [$symbol$env_value]($style) "` | 组件格式化模板。                                                                                                    |
+| `描述`                                     | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`                               | `false`                               | 禁用 `env_var` 组件。                                                                                            |
+| `style`                                  | `"black bold dimmed"`                 | 此组件的样式。                                                                                                     |
+| `unsafe_no_escape`                       | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### 变量
 
@@ -1975,14 +1976,15 @@ The `git_metrics` module will show the number of added and deleted lines in the 
 
 ### 对于文件扩展名，文件名中第一个点后的内容和最后一个点后的内容会被分别匹配一次。 例如，`foo.bar.tar.gz` 在 `detect_extensions` 字段中既会匹配 `bar.tar.gz`，也会匹配 `gz`。 文件名以点开头的文件则被视为没有扩展名。
 
-| 选项                   | 默认值                                                          | 描述                                                    |
-| -------------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| `added_style`        | `'bold green'`                                               | The style for the added count.        |
-| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.      |
-| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items. |
-| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | 组件格式化模板。                                              |
-| `disabled`           | `true`                                                       | Disables the `git_metrics` module.    |
-| `ignore_submodules`  | `false`                                                      | 忽略子模块的更改                                              |
+| 选项                   | 默认值                                                          | 描述                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `added_style`        | `'bold green'`                                               | The style for the added count.                                                                                                                |
+| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.                                                                                                              |
+| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items.                                                                                                         |
+| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | 组件格式化模板。                                                                                                                                                      |
+| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                                                                                                            |
+| `ignore_submodules`  | `false`                                                      | 忽略子模块的更改                                                                                                                                                      |
+| `mode`               | `"all"`                                                      | Controls how changes are counted: `"unstaged"` counts only unstaged changes; `"all"` counts both staged and unstaged changes. |
 
 ### 变量
 
@@ -2003,6 +2005,7 @@ The `git_metrics` module will show the number of added and deleted lines in the 
 [git_metrics]
 added_style = 'bold blue'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
+mode = "all"
 ```
 
 ## Git Status
@@ -3838,7 +3841,7 @@ package, and shows its current version. The module currently supports `npm`, `ni
 - [**npm**](https://docs.npmjs.com/cli/commands/npm) – `npm` 包版本提取自当前目录中的 `package.json` 文件
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory
 - [**Composer**](https://getcomposer.org/) – The `composer` package version is extracted from the `composer.json` present in the current directory

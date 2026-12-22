@@ -1449,16 +1449,16 @@ By default the module will be shown if any of the following conditions are met:
 
 ### 選項
 
-| 選項                  | 預設                                                          | 說明                                                                                                            |
-| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | The format for the module elixir.                                                             |
-| `version_format`    | `'v${raw}'`                                                 | The version format. Available vars are `raw`, `major`, `minor`, & `patch` |
-| `符號`                | `'💧 '`                                                     | 顯示在 Elixir/Erlang 版本之前的符號。                                                                                    |
-| `detect_extensions` | `[]`                                                        | 應觸發此模組的副檔名。                                                                                                   |
-| `detect_files`      | `['mix.exs']`                                               | 應觸發此模組的檔案名稱。                                                                                                  |
-| `detect_folders`    | `[]`                                                        | 應觸發此模組的資料夾名稱。                                                                                                 |
-| `style`             | `'bold purple'`                                             | 這個模組的風格。                                                                                                      |
-| `disabled`          | `false`                                                     | Disables the `elixir` module.                                                                 |
+| 選項                  | 預設                                   | 說明                                                                                                            |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `format`            | `'via [$symbol($version )]($style)'` | The format for the module elixir.                                                             |
+| `version_format`    | `'v${raw}'`                          | The version format. Available vars are `raw`, `major`, `minor`, & `patch` |
+| `符號`                | `'💧 '`                              | 顯示在 Elixir/Erlang 版本之前的符號。                                                                                    |
+| `detect_extensions` | `[]`                                 | 應觸發此模組的副檔名。                                                                                                   |
+| `detect_files`      | `['mix.exs']`                        | 應觸發此模組的檔案名稱。                                                                                                  |
+| `detect_folders`    | `[]`                                 | 應觸發此模組的資料夾名稱。                                                                                                 |
+| `style`             | `'bold purple'`                      | 這個模組的風格。                                                                                                      |
+| `disabled`          | `false`                              | Disables the `elixir` module.                                                                 |
 
 ### 變數
 
@@ -1551,15 +1551,16 @@ The `env_var` module displays the current value of a selected environment variab
 
 ### 選項
 
-| 選項         | 預設                                    | 說明                                                                                           |
-| ---------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `符號`       | `""`                                  | 顯示在變數數值之前的符號。                                                                                |
-| `變數`       |                                       | 要顯示的環境變數。                                                                                    |
-| `預設`       |                                       | 在選擇的變數值沒有定義時，顯示的預設值。                                                                         |
-| `format`   | `"with [$symbol$env_value]($style) "` | 此模組的格式。                                                                                      |
-| `說明`       | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`. |
-| `disabled` | `false`                               | Disables the `env_var` module.                                               |
-| `style`    | `"black bold dimmed"`                 | 這個模組的風格。                                                                                     |
+| 選項                 | 預設                                    | 說明                                                                                                          |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `符號`               | `""`                                  | 顯示在變數數值之前的符號。                                                                                               |
+| `變數`               |                                       | 要顯示的環境變數。                                                                                                   |
+| `預設`               |                                       | 在選擇的變數值沒有定義時，顯示的預設值。                                                                                        |
+| `format`           | `"with [$symbol$env_value]($style) "` | 此模組的格式。                                                                                                     |
+| `說明`               | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`         | `false`                               | Disables the `env_var` module.                                                              |
+| `style`            | `"black bold dimmed"`                 | 這個模組的風格。                                                                                                    |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### 變數
 
@@ -2034,14 +2035,15 @@ the current git repository.
 
 ### 選項
 
-| 選項                   | 預設                                                           | 說明                                                    |
-| -------------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| `added_style`        | `'bold green'`                                               | The style for the added count.        |
-| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.      |
-| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items. |
-| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | 此模組的格式。                                               |
-| `disabled`           | `true`                                                       | Disables the `git_metrics` module.    |
-| `ignore_submodules`  | `false`                                                      | Ignore changes to submodules                          |
+| 選項                   | 預設                                                           | 說明                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `added_style`        | `'bold green'`                                               | The style for the added count.                                                                                                                |
+| `deleted_style`      | `'bold red'`                                                 | The style for the deleted count.                                                                                                              |
+| `only_nonzero_diffs` | `true`                                                       | Render status only for changed items.                                                                                                         |
+| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | 此模組的格式。                                                                                                                                                       |
+| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                                                                                                            |
+| `ignore_submodules`  | `false`                                                      | Ignore changes to submodules                                                                                                                                  |
+| `mode`               | `"all"`                                                      | Controls how changes are counted: `"unstaged"` counts only unstaged changes; `"all"` counts both staged and unstaged changes. |
 
 ### 變數
 
@@ -2062,6 +2064,7 @@ the current git repository.
 [git_metrics]
 added_style = 'bold blue'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
+mode = "all"
 ```
 
 ## Git 狀態
@@ -3935,7 +3938,7 @@ package, and shows its current version. The module currently supports `npm`, `ni
   in the current directory
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present
   in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory

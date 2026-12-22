@@ -1446,16 +1446,16 @@ Par défaut, le module sera affiché si l’une de ces conditions est remplie:
 
 ### Options
 
-| Option              | Défaut                                                      | Description                                                                                                        |
-| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | Format du module elixir.                                                                           |
-| `version_format`    | `'v${raw}'`                                                 | Le format de la version. Available vars are `raw`, `major`, `minor`, & `patch` |
-| `symbole`           | `'💧 '`                                                     | Le symbole utilisé avant d'afficher la version d'Elixir/Erlang.                                    |
-| `detect_extensions` | `[]`                                                        | Les extensions qui déclenchent ce module.                                                          |
-| `detect_files`      | `['mix.exs']`                                               | Les fichiers qui activent ce module.                                                               |
-| `detect_folders`    | `[]`                                                        | Les dossiers qui activent ce module.                                                               |
-| `style`             | `'bold purple'`                                             | Le style pour le module.                                                                           |
-| `disabled`          | `false`                                                     | Disables the `elixir` module.                                                                      |
+| Option              | Défaut                               | Description                                                                                                        |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `format`            | `'via [$symbol($version )]($style)'` | Format du module elixir.                                                                           |
+| `version_format`    | `'v${raw}'`                          | Le format de la version. Available vars are `raw`, `major`, `minor`, & `patch` |
+| `symbole`           | `'💧 '`                              | Le symbole utilisé avant d'afficher la version d'Elixir/Erlang.                                    |
+| `detect_extensions` | `[]`                                 | Les extensions qui déclenchent ce module.                                                          |
+| `detect_files`      | `['mix.exs']`                        | Les fichiers qui activent ce module.                                                               |
+| `detect_folders`    | `[]`                                 | Les dossiers qui activent ce module.                                                               |
+| `style`             | `'bold purple'`                      | Le style pour le module.                                                                           |
+| `disabled`          | `false`                              | Disables the `elixir` module.                                                                      |
 
 ### Variables
 
@@ -1548,15 +1548,16 @@ Le module sera affiché si l'une de ces conditions est remplie:
 
 ### Options
 
-| Option        | Défaut                                | Description                                                                                         |
-| ------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `symbole`     | `""`                                  | Le symbole utilisé avant d'afficher la valeur de la variable.                       |
-| `variable`    |                                       | La variable d'environnement à afficher.                                             |
-| `défaut`      |                                       | La valeur par défaut à afficher lorsque la variable sélectionnée n'est pas définie. |
-| `format`      | `"with [$symbol$env_value]($style) "` | Format du module.                                                                   |
-| `description` | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.        |
-| `disabled`    | `false`                               | Disables the `env_var` module.                                                      |
-| `style`       | `"black bold dimmed"`                 | Le style pour le module.                                                            |
+| Option             | Défaut                                | Description                                                                                                 |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `symbole`          | `""`                                  | Le symbole utilisé avant d'afficher la valeur de la variable.                               |
+| `variable`         |                                       | La variable d'environnement à afficher.                                                     |
+| `défaut`           |                                       | La valeur par défaut à afficher lorsque la variable sélectionnée n'est pas définie.         |
+| `format`           | `"with [$symbol$env_value]($style) "` | Format du module.                                                                           |
+| `description`      | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`         | `false`                               | Disables the `env_var` module.                                                              |
+| `style`            | `"black bold dimmed"`                 | Le style pour le module.                                                                    |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### Variables
 
@@ -2030,14 +2031,15 @@ the current git repository.
 
 ### Options
 
-| Option               | Défaut                                                       | Description                                                           |
-| -------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
-| `added_style`        | `'bold green'`                                               | Le style pour le compte des ajouts.                   |
-| `deleted_style`      | `'bold red'`                                                 | Le style pour le compte des suppressions.             |
-| `only_nonzero_diffs` | `true`                                                       | Afficher le statut seulement pour les items modifiés. |
-| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | Format du module.                                     |
-| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                    |
-| `ignore_submodules`  | `false`                                                      | Ignorer les changements des sous-modules                              |
+| Option               | Défaut                                                       | Description                                                                                                                                                   |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `added_style`        | `'bold green'`                                               | Le style pour le compte des ajouts.                                                                                                           |
+| `deleted_style`      | `'bold red'`                                                 | Le style pour le compte des suppressions.                                                                                                     |
+| `only_nonzero_diffs` | `true`                                                       | Afficher le statut seulement pour les items modifiés.                                                                                         |
+| `format`             | `'([+$added]($added_style) )([-$deleted]($deleted_style) )'` | Format du module.                                                                                                                             |
+| `disabled`           | `true`                                                       | Disables the `git_metrics` module.                                                                                                            |
+| `ignore_submodules`  | `false`                                                      | Ignorer les changements des sous-modules                                                                                                                      |
+| `mode`               | `"all"`                                                      | Controls how changes are counted: `"unstaged"` counts only unstaged changes; `"all"` counts both staged and unstaged changes. |
 
 ### Variables
 
@@ -2058,6 +2060,7 @@ the current git repository.
 [git_metrics]
 added_style = 'bold blue'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
+mode = "all"
 ```
 
 ## Statut Git
@@ -3931,7 +3934,7 @@ package, and shows its current version. The module currently supports `npm`, `ni
   in the current directory
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present
   in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory
